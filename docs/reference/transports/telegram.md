@@ -206,11 +206,11 @@ Rich Markdown renders tables natively. It is off by default:
 
 Only final answers are affected; progress updates stay on regular messages.
 
-Every rich call carries the regular rendering alongside it. If the payload is
-rejected — an older Bot API server, or the documented limits (32768 characters,
-500 blocks, 20 table columns) — takopi retries with the regular message, so
-enabling this cannot drop an answer. Answers that need `message_overflow =
-"split"` also stay on the regular path.
+With `message_overflow = "split"`, takopi first tries to send or edit one
+complete rich message. If the answer exceeds the rich message limits (32768
+characters, 500 blocks, 20 table columns) or Telegram rejects the rich
+payload, takopi uses the regular rendering and sends the remaining chunks
+in order. A successful rich message needs no follow-ups.
 
 Requires a Telegram client recent enough to render rich messages.
 
